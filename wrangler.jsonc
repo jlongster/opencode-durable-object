@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fieldart-backend",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-06-12",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "alias": {
+    "bun:sqlite": "./src/shims/bun-sqlite.ts"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "FIELDART_USER",
+        "class_name": "FieldArtUser"
+      },
+      {
+        "name": "CHATGPT_AUTH",
+        "class_name": "ChatGPTAuthAttempt"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["FieldArtUser"]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": ["ChatGPTAuthAttempt"]
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
